@@ -1,0 +1,10 @@
+# CryptAudit configuration. CLI flags and CRYPTAUDIT_* env vars override these.
+
+# Only report findings at or above this severity (INFO|LOW|MEDIUM|HIGH|CRITICAL).
+min_severity: INFO
+
+# Exit non-zero when any finding meets this severity (used as a CI gate).
+# fail_on: HIGH
+
+# Rule ids to suppress globally.
+exclude_rules: []

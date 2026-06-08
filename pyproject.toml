@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryptaudit"
+version = "1.0.0"
+description = "Pure-Python cryptographic misconfiguration and weak-crypto scanner"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "srini-cybersec" }]
+keywords = ["security", "cryptography", "static-analysis", "x509", "sarif"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Security",
+]
+dependencies = [
+    "click>=8.1.7,<9.0.0",
+    "rich>=13.7.0,<14.0.0",
+    "PyYAML>=6.0.1,<7.0.0",
+    "Jinja2>=3.1.3,<4.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/srini-cybersec/cryptaudit"
+Repository = "https://github.com/srini-cybersec/cryptaudit"
+
+[project.scripts]
+cryptaudit = "src.main:main"
+
+[tool.setuptools]
+packages = ["src", "src.core", "src.reporters", "src.utils"]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+extend-exclude = "tests/fixtures"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM"]
+ignore = ["B904"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011", "SIM117"]
+"src/main.py" = ["C901"]
+"src/reporters/html.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+no_strict_optional = true
+warn_unused_ignores = false
+exclude = "tests/fixtures"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*"]

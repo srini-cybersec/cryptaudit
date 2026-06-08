@@ -1,0 +1,14 @@
+services:
+  cryptaudit:
+    build: .
+    image: cryptaudit:latest
+    # Mount the project to scan read-only at /scan.
+    volumes:
+      - ./:/scan:ro
+    # Hardening: drop all capabilities and forbid privilege escalation.
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    command: ["scan", "/scan", "--fail-on", "HIGH"]
